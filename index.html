@@ -1,0 +1,94 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="theme-color" content="#0f172a" />
+  <link rel="icon" type="image/png" href="https://cdn.jsdelivr.gh/StaticQuasar931/Images@main/icon.png" />
+  <title>Loot & Level Up: High Ops</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&family=JetBrains+Mono:wght@700&display=swap');
+    
+    body {
+      margin: 0;
+      background-color: #05050a;
+      overflow: hidden;
+      font-family: 'Inter', sans-serif;
+      color: #f8fafc;
+    }
+
+    /* Cinematic Effects Overlay */
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.06), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.06));
+      z-index: 99999;
+      background-size: 100% 2px, 3px 100%;
+      pointer-events: none;
+      opacity: 0.15;
+    }
+
+    #staticMenu {
+      position: fixed; left: 24px; top: 24px; z-index: 9999;
+      display: flex; gap: 12px; align-items: center; user-select: none;
+      padding: 12px 20px; border-radius: 12px;
+      background: rgba(15, 23, 42, 0.98);
+      border: 1px solid rgba(59, 130, 246, 0.3);
+      color: #3b82f6;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.7);
+      font-size: 11px;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      animation: menuEnter 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+    #staticMenu a { color: #3b82f6; text-decoration: none; border-bottom: 2px solid transparent; transition: all 0.2s; }
+    #staticMenu a:hover { border-bottom-color: #3b82f6; }
+    #closeStaticMenu {
+      color: #f43f5e; cursor: pointer; padding: 2px 8px; border-radius: 4px;
+      border: 1px solid rgba(244, 63, 94, 0.2); background: rgba(244, 63, 94, 0.05);
+    }
+    
+    @keyframes menuEnter { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: translateY(0); } }
+
+    #staticSlideMenu {
+      position: fixed; bottom: 32px; right: 32px; z-index: 9999;
+      width: 80px; height: 80px; pointer-events: none; opacity: 0;
+    }
+    #staticSlideMenu img { width: 100%; height: 100%; object-fit: contain; }
+    .slide-in { animation: slideIn 0.8s ease forwards; }
+    .slide-out { animation: slideOut 0.8s ease forwards; }
+    @keyframes slideIn { from { opacity: 0; transform: translateX(100px); } to { opacity: 1; transform: translateX(0); } }
+    @keyframes slideOut { from { opacity: 1; transform: translateX(0); } to { opacity: 0; transform: translateX(100px); } }
+
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    
+    /* Glitch Menu Transition */
+    .modal-enter {
+      animation: glitchIn 0.3s steps(2) forwards;
+    }
+    @keyframes glitchIn {
+      0% { clip-path: inset(0 0 100% 0); transform: skew(10deg); opacity: 0.5; }
+      50% { clip-path: inset(0 0 50% 0); transform: skew(-10deg); }
+      100% { clip-path: inset(0 0 0 0); transform: skew(0); opacity: 1; }
+    }
+  </style>
+<script type="importmap">
+{
+  "imports": {
+    "react-dom/": "https://esm.sh/react-dom@^19.2.3/",
+    "react": "https://esm.sh/react@^19.2.3",
+    "react/": "https://esm.sh/react@^19.2.3/",
+    "recharts": "https://esm.sh/recharts@^3.6.0"
+  }
+}
+</script>
+</head>
+<body>
+  <div id="root"></div>
+</body>
+</html>
